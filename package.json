@@ -1,0 +1,19 @@
+{
+  "name": "amphora",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3600",
+    "build": "next build",
+    "start": "next start -p 3600",
+    "dev:local": "next dev -p 3601",
+    "abi": "node scripts/export-abi.mjs"
+  },
+  "dependencies": {
+    "@privy-io/react-auth": "^3.51.4",
+    "next": "^15.5.29",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "viem": "^2.58.0"
+  }
+}
