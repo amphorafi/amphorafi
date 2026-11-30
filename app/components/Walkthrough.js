@@ -49,7 +49,8 @@ export default function Walkthrough() {
   const s = STEPS[i];
   return (
     <div className="walk reveal">
-      <div className="walk-tabs" role="tablist" aria-label="Walkthrough steps">
+      <div className="walk-tabs" role="tablist" aria-label="Walkthrough steps" style={{ '--at': i }}>
+        <span className="walk-ind" aria-hidden="true" />
         {STEPS.map((t, n) => (
           <button key={t.key} role="tab" aria-selected={n === i} className={n === i ? 'on' : ''} onClick={() => setI(n)}>
             0{n + 1} {t.key}
@@ -66,10 +67,10 @@ export default function Walkthrough() {
           </div>
         </div>
         <div className="walk-card">
-          <header className="mono"><span>Example basket</span><b>{s.key}</b></header>
+          <header className="mono"><span>Example basket</span><b><i className="live-dot" />{s.key}</b></header>
           <ul>
-            {s.rows.map(([c, k, v]) => (
-              <li key={k}><span><i style={{ background: c }} />{k}</span><b>{v}</b></li>
+            {s.rows.map(([c, k, v], n) => (
+              <li key={k} style={{ '--i': n }}><span><i style={{ background: c }} />{k}</span><b>{v}</b></li>
             ))}
           </ul>
           <small>Illustrative only. Nothing here shows past or expected performance.</small>

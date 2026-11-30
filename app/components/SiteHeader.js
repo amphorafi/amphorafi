@@ -34,8 +34,8 @@ export default function SiteHeader() {
           ))}
         </nav>
         <div className="top-cta">
-          <span className="tag">$AMP</span>
-          <Link href="/explore" className="btn btn-glaze btn-sm">Launch app</Link>
+          <span className="tag"><i />$AMP</span>
+          <Link href="/explore" className="btn btn-glaze btn-sm magnet"><span>Launch app</span></Link>
         </div>
       </div>
     </header>

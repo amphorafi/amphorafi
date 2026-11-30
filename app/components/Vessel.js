@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { legColor } from '../baskets';
+import { CountUp } from './Motion';
 
 // The hero figure: an amphora whose body is filled band by band with a basket's legs.
 // Band heights follow the basket's weights, so the drawing is the basket.
@@ -24,7 +25,8 @@ export default function Vessel({ basket }) {
 
   return (
     <div className="vessel-in">
-      <div className={`vessel-fig${hover >= 0 ? ' hovering' : ''}`}>
+      <div className={`vessel-fig${hover >= 0 ? ' hovering' : ''}`} data-speed="-0.05">
+        <span className="vessel-halo" aria-hidden="true" />
         <svg viewBox="0 0 400 480" role="img" aria-label={`${basket.ticker} drawn as a vessel, filled by weight`}>
           <defs>
             <clipPath id="vessel-body"><path d={BODY} /></clipPath>
@@ -80,14 +82,14 @@ export default function Vessel({ basket }) {
 
       <div className="vessel-side">
         <span className="eyebrow">Inside {basket.ticker}</span>
-        <h2>One token on the outside. Every position on the inside.</h2>
+        <h2>One token on the outside. <em>Every position on the inside.</em></h2>
         <p>Each band is one position, drawn at its set weight. You hold the vessel, the basket keeps what is in it.</p>
         <ul className="legs">
           {legs.map((l, i) => (
-            <li key={l.name} className={hover === i ? 'on' : ''} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(-1)}>
+            <li key={l.name} style={{ '--i': i }} className={hover === i ? 'on' : ''} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(-1)}>
               <span className="sw" style={{ background: l.color }} />
               <span className="nm">{l.name}<small>{l.kind}</small></span>
-              <span className="wt">{l.weight}%</span>
+              <span className="wt"><CountUp value={l.weight} suffix="%" /></span>
             </li>
           ))}
         </ul>

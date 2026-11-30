@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 // Adds .in-view to .reveal blocks and section rules as they scroll into view.
 export default function Reveal() {
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal, .sec-body > .rule, .vessel-panel');
+    const els = document.querySelectorAll('.reveal, .sec-body > .rule, .vessel-panel, .bt-view, .grow');
     if (!('IntersectionObserver' in window)) {
       els.forEach((el) => el.classList.add('in-view'));
       return;
