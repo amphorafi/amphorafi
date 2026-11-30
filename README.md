@@ -28,7 +28,7 @@ One token for any basket of assets you pick. Stock tokens, pool liquidity and va
 
 An amphora carried many goods in one sealed vessel. Amphora does the same for onchain assets.
 
-A **basket** is a single ERC20 token backed by a treasury of positions at set weights: Robinhood Chain stock tokens, an ETH / USDC pool position, ERC4626 lending vaults and cash. You hold one token. The basket keeps what is inside it, and its own Uniswap V4 market keeps it tradable from the first block.
+A **basket** is a single ERC20 token backed by a treasury of positions at set weights: Robinhood Chain stock tokens, an ETH / USDG pool position, ERC4626 lending vaults and cash. You hold one token. The basket keeps what is inside it, and its own Uniswap V4 market keeps it tradable from the first block.
 
 Anyone can open a basket. Every basket runs under the same fixed rules, and no one can change them after launch.
 

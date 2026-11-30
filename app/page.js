@@ -4,6 +4,7 @@ import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
 import Vessel from './components/Vessel';
 import Kiln from './components/Kiln';
+import Dither from './components/Dither';
 import CaBox from './components/CaBox';
 import Walkthrough from './components/Walkthrough';
 import { Motion, CountUp, ScrollWords } from './components/Motion';
@@ -50,7 +51,7 @@ export default function Home() {
   const example = BASKETS[1];
   const stocks = example.legs.filter((l) => l.kind === 'Stock');
   const reserve = example.legs.find((l) => l.kind === 'Reserve');
-  const orbit = ['AAPL', 'NVDA', 'ETH/USDC', 'TSLA', 'HOOD', 'SPY', 'MSFT', 'COIN', 'AMD'].map((sym) => ASSETS.find((a) => a.sym === sym)).filter(Boolean);
+  const orbit = ['AAPL', 'NVDA', 'ETH/USDG', 'TSLA', 'HOOD', 'SPY', 'MSFT', 'COIN', 'AMD'].map((sym) => ASSETS.find((a) => a.sym === sym)).filter(Boolean);
   const strip = ASSETS.map((a) => ({ sym: a.sym, name: a.name, color: KIND_COLOR[a.kind] }));
 
   return (
@@ -62,19 +63,37 @@ export default function Home() {
       <main>
         <section className="hero">
           <div className="hero-bg" aria-hidden="true">
-            <span className="glow g1" />
-            <span className="glow g2" />
-            <span className="dots" />
+            <Dither
+              waveColor="#efae44"
+              backgroundColor="#0d0a08"
+              ditherMode="bayer"
+              colorNum={4}
+              pixelSize={2}
+              waveSpeed={0.05}
+              waveFrequency={3}
+              waveAmplitude={0.3}
+              mouseEffect="erase"
+              mouseRadius={0.3}
+              scale={1}
+              contrast={1}
+              brightness={-0.06}
+              mouseStrength={1}
+              trail={0.5}
+              enableMouseInteraction
+              clickRipple
+              intro
+            />
           </div>
           <div className="wrap">
             <div className="hero-grid">
               <div className="hero-copy">
-                <span className="pill mono fade-in"><i /><span className="shiny">A basket token on Robinhood Chain</span></span>
                 <BlurText as="h1" delay={150} lines={[{ text: 'Your whole basket,' }, { text: 'in one vessel.', em: true }]} />
-                <p className="hero-sub fade-in">
-                  One token for any basket of assets you pick. Stock tokens, pool liquidity and vaults, carried together.
-                  Anyone can create one, anyone can hold one.
-                </p>
+                <BlurText
+                  as="p"
+                  className="hero-sub"
+                  delay={700}
+                  lines={[{ text: 'One token for any basket of assets you pick. Stock tokens, pool liquidity and vaults, carried together. Anyone can create one, anyone can hold one.' }]}
+                />
                 <div className="hero-actions fade-in">
                   <Link href="/explore" className="btn btn-glaze star magnet">
                     <span>Explore baskets</span> <span className="arr">→</span>

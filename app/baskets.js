@@ -19,8 +19,8 @@ export const BASKETS = [
     blurb: 'The basket Amphora runs for itself. Holders share in app fees under the same rules as any other basket.',
     legs: [
       { name: 'Basket token in reserve', kind: 'Reserve', weight: 40 },
-      { name: 'ETH / USDC pool liquidity', kind: 'Pool', weight: 25 },
-      { name: 'USDC lending vault', kind: 'Vault', weight: 20 },
+      { name: 'ETH / USDG pool liquidity', kind: 'Pool', weight: 25 },
+      { name: 'USDG lending vault', kind: 'Vault', weight: 20 },
       { name: 'Fee reserve', kind: 'Cash', weight: 15 },
     ],
   },
@@ -60,7 +60,7 @@ export const BASKETS = [
     shape: 'cash',
     blurb: 'One cash asset spread across three lending vaults. Exit returns the cash asset.',
     legs: [
-      { name: 'USDC cash', kind: 'Cash', weight: 30 },
+      { name: 'USDG cash', kind: 'Cash', weight: 30 },
       { name: 'Lending vault A', kind: 'Vault', weight: 15 },
       { name: 'Lending vault B', kind: 'Vault', weight: 15 },
       { name: 'Lending vault C', kind: 'Vault', weight: 10 },
@@ -86,11 +86,11 @@ export const ASSETS = [
   { sym: 'HOOD', name: 'Robinhood', kind: 'Stock' },
   { sym: 'SPY', name: 'S&P 500 ETF', kind: 'Stock' },
   { sym: 'QQQ', name: 'Nasdaq 100 ETF', kind: 'Stock' },
-  { sym: 'ETH/USDC', name: 'ETH / USDC pool', kind: 'Pool' },
-  { sym: 'WETH/USDC', name: 'WETH / USDC pool', kind: 'Pool' },
-  { sym: 'vUSDC', name: 'USDC lending vault', kind: 'Vault' },
+  { sym: 'ETH/USDG', name: 'ETH / USDG pool', kind: 'Pool' },
+  { sym: 'WETH/USDG', name: 'WETH / USDG pool', kind: 'Pool' },
+  { sym: 'vUSDG', name: 'USDG lending vault', kind: 'Vault' },
   { sym: 'vETH', name: 'ETH lending vault', kind: 'Vault' },
-  { sym: 'USDC', name: 'USDC', kind: 'Cash' },
+  { sym: 'USDG', name: 'USDG', kind: 'Cash' },
   { sym: 'ETH', name: 'ETH', kind: 'Cash' },
 ];
 
