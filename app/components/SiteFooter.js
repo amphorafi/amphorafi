@@ -39,7 +39,7 @@ export default function SiteFooter() {
         </div>
         <p className="foot-word" aria-hidden="true">Amphora</p>
         <div className="foot-base">
-          <span>© 2026 Amphora. Onchain, self custody, built for the long run. Not financial advice.</span>
+          <span>© 2026 Amphora.</span>
           <span>Built on Robinhood Chain</span>
         </div>
       </div>
