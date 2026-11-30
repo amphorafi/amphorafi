@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Mark from './Mark';
-import { XIcon, X_URL, X_HANDLE } from './Social';
+import { XIcon, X_URL, X_HANDLE, GitHubIcon, GITHUB_URL } from './Social';
 
 export default function SiteFooter() {
   return (
@@ -28,6 +28,10 @@ export default function SiteFooter() {
             <a href={X_URL} target="_blank" rel="noopener noreferrer" className="xfollow spot">
               <span className="xfollow-ic"><XIcon size={16} /></span>
               <span><b>@{X_HANDLE}</b><small>Updates and new baskets on X</small></span>
+            </a>
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="xfollow spot">
+              <span className="xfollow-ic"><GitHubIcon size={17} /></span>
+              <span><b>amphorafi</b><small>Contracts and app source on GitHub</small></span>
             </a>
           </div>
         </div>

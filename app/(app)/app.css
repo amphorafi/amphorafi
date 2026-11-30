@@ -222,3 +222,8 @@
 @media (prefers-reduced-motion: reduce) {
   .ph h1, .ph p, .bcell, .panel, .ap, .facts div, .cr-sec, .preview, .empty, .leg-row { animation: none !important; }
 }
+
+@media (max-width: 720px) {
+  .ab { gap: 8px; }
+  .ab-btn { padding: 0 14px; font-size: 13px; }
+}

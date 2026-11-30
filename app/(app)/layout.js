@@ -2,7 +2,7 @@ import Link from 'next/link';
 import './app.css';
 import Mark from '../components/Mark';
 import AppNav from './AppNav';
-import { XButton } from '../components/Social';
+import { XButton, GitHubButton } from '../components/Social';
 import { Motion } from '../components/Motion';
 import { WalletProvider, WalletButton } from '../components/Wallet';
 
@@ -29,7 +29,7 @@ export default function AppLayout({ children }) {
           </Link>
           <div className="rail-foot">
             <Link href="/" className="rail-back">← Back to site</Link>
-            <XButton className="xbtn-sm" />
+            <span className="socials"><XButton className="xbtn-sm" /><GitHubButton className="xbtn-sm" /></span>
           </div>
         </aside>
         <div className="as-main">
@@ -43,7 +43,7 @@ export default function AppLayout({ children }) {
               Robinhood Chain
               <i className="live-dot" />
             </span>
-            <XButton />
+            <span className="socials"><XButton /><GitHubButton /></span>
             <WalletButton />
           </header>
           <main className="as-body">{children}</main>

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+contracts/lib/** linguist-vendored
+lib/abi/*.json linguist-generated
+package-lock.json linguist-generated -diff
+contracts/package-lock.json linguist-generated -diff

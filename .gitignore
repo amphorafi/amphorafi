@@ -4,3 +4,9 @@ node_modules
 .DS_Store
 .next-local
 .next-build
+contracts/out
+contracts/cache
+contracts/broadcast
+*.log
+.vscode
+.idea

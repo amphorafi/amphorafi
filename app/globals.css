@@ -188,6 +188,18 @@ button { font: inherit; color: inherit; }
 .xbtn { display: inline-grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease); }
 .xbtn:hover { border-color: var(--terracotta); background: rgba(255, 106, 43, 0.14); color: #fff; }
 .xbtn-sm { width: 32px; height: 32px; }
+.socials { display: inline-flex; align-items: center; gap: 8px; }
+.xfollow + .xfollow { margin-top: 10px; }
+.btn, .ab-btn { white-space: nowrap; }
+@media (max-width: 720px) {
+  .top-cta { gap: 8px; }
+  .socials { gap: 6px; }
+  .socials .xbtn:not(.xbtn-sm) { width: 34px; height: 34px; }
+  .top-cta .btn-sm { padding: 0 14px; }
+}
+@media (max-width: 380px) {
+  .top .brand-word, .ab-brand .brand-word { font-size: 19px; }
+}
 .xbtn-sm svg { width: 13px; height: 13px; }
 .xfollow { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); transition: border-color 0.3s var(--ease); }
 .xfollow:hover { border-color: var(--terracotta); }
@@ -495,8 +507,8 @@ html.lenis, html.lenis body { height: auto; }
 .orbit-ring { position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; border: 1px solid rgba(255, 154, 92, 0.45); box-shadow: 0 0 30px rgba(255, 106, 43, 0.25), inset 0 0 30px rgba(255, 106, 43, 0.18); }
 .orbit-ring.r2 { --r2: calc(var(--r) - 34px); left: calc(var(--r2) * -1); top: calc(var(--r2) * -1); width: calc(var(--r2) * 2); height: calc(var(--r2) * 2); border: 1px dashed rgba(251, 244, 232, 0.2); box-shadow: none; transform: rotate(var(--t)); }
 .seat { position: absolute; left: 0; top: 0; transform-style: preserve-3d; --p: calc(var(--a) + var(--t)); transform: rotate(var(--p)) translateX(var(--r)) rotate(calc(var(--p) * -1)) rotateX(-74deg); }
-.chip { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; white-space: nowrap; border-radius: 999px; border: 1px solid rgba(251, 244, 232, 0.28); background: rgba(22, 16, 12, 0.92); color: var(--ink); font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.8); opacity: calc(0.5 + 0.5 * sin(var(--p))); }
-.chip i { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
+.orb-chip { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; white-space: nowrap; border-radius: 999px; border: 1px solid rgba(251, 244, 232, 0.28); background: rgba(22, 16, 12, 0.92); color: var(--ink); font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.8); opacity: calc(0.5 + 0.5 * sin(var(--p))); }
+.orb-chip i { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
 .kiln:hover .orbit, .kiln:hover .pot-band, .kiln:hover .wheel span { animation-play-state: paused; }
 
 @media (max-width: 1000px) {
@@ -510,7 +522,7 @@ html.lenis, html.lenis body { height: auto; }
   .kiln { height: 430px; }
   .kiln-stage { transform: scale(0.74); transform-origin: 50% 0; }
   .orbit { --r: 205px; }
-  .chip { font-size: 14px; }
+  .orb-chip { font-size: 14px; }
   .hero-proof { gap: 8px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {

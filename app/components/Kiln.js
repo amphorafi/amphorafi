@@ -97,7 +97,7 @@ export default function Kiln({ assets }) {
           <span className="orbit-ring r2" />
           {assets.map((a, i) => (
             <div className="seat" key={a.sym} style={{ '--a': `${(360 / n) * i}deg` }}>
-              <span className="chip">
+              <span className="orb-chip">
                 <i style={{ background: KIND[a.kind] }} />
                 {a.sym}
               </span>
