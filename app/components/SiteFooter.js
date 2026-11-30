@@ -30,14 +30,6 @@ export default function SiteFooter() {
               <span><b>@{X_HANDLE}</b><small>Updates and new baskets on X</small></span>
             </a>
           </div>
-          <div className="foot-col">
-            <h4 className="eyebrow">The fine print</h4>
-            <ul>
-              <li><Link href="/learn#terms">A basket is not a stock ETF or fund share</Link></li>
-              <li><Link href="/learn#terms">No promised APY or guaranteed return</Link></li>
-              <li><Link href="/learn#terms">Contracts and markets can lose money</Link></li>
-            </ul>
-          </div>
         </div>
         <p className="foot-word" aria-hidden="true">Amphora</p>
         <div className="foot-base">
