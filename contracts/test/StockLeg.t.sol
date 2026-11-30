@@ -41,14 +41,20 @@ contract StockLegTest is Test {
         nvdaUsd = new MockFeed(8, 200e8); // $200
         ethUsd = new MockFeed(8, 4000e8); // $4000, so one NVDA is 0.05 WETH
         rate = new ChainlinkStockRate(
-            address(nvda), AggregatorV3Like(address(nvdaUsd)), AggregatorV3Like(address(ethUsd)),
-            AggregatorV3Like(address(0)), 25 hours, 25 hours
+            address(nvda),
+            AggregatorV3Like(address(nvdaUsd)),
+            AggregatorV3Like(address(ethUsd)),
+            AggregatorV3Like(address(0)),
+            25 hours,
+            25 hours
         );
 
         AmphoraCore.Leg[] memory legs = new AmphoraCore.Leg[](2);
         legs[0] = AmphoraCore.Leg({token: address(nvda), rate: rate, weightBps: STOCK_W});
         legs[1] = AmphoraCore.Leg({token: address(vault), rate: IRateProvider(address(0)), weightBps: VAULT_W});
-        core = new AmphoraCore(IERC20(address(weth)), legs, _config(), makeAddr("creator"), makeAddr("fee"), address(this));
+        core = new AmphoraCore(
+            IERC20(address(weth)), legs, _config(), makeAddr("creator"), makeAddr("fee"), address(this)
+        );
         token = new AmphoraToken("Amphora", "AMP", address(core));
         staked = new StakedAmphora(IERC20(address(token)), address(core), "Staked Amphora", "sAMP");
         pool = new MockReservePool(IERC20(address(weth)));
@@ -108,8 +114,12 @@ contract StockLegTest is Test {
         MockFeed stock18 = new MockFeed(18, 200e18);
         MockFeed eth6 = new MockFeed(6, 4000e6);
         ChainlinkStockRate r2 = new ChainlinkStockRate(
-            address(nvda), AggregatorV3Like(address(stock18)), AggregatorV3Like(address(eth6)),
-            AggregatorV3Like(address(0)), 1 hours, 1 hours
+            address(nvda),
+            AggregatorV3Like(address(stock18)),
+            AggregatorV3Like(address(eth6)),
+            AggregatorV3Like(address(0)),
+            1 hours,
+            1 hours
         );
         (uint256 r,) = r2.rate();
         assertEq(r, 0.05 ether);
@@ -149,8 +159,12 @@ contract StockLegTest is Test {
     function test_SequencerMustBeUpPastGrace() public {
         MockFeed seq = new MockFeed(0, 0); // 0 = up, started now
         ChainlinkStockRate r2 = new ChainlinkStockRate(
-            address(nvda), AggregatorV3Like(address(nvdaUsd)), AggregatorV3Like(address(ethUsd)),
-            AggregatorV3Like(address(seq)), 25 hours, 25 hours
+            address(nvda),
+            AggregatorV3Like(address(nvdaUsd)),
+            AggregatorV3Like(address(ethUsd)),
+            AggregatorV3Like(address(seq)),
+            25 hours,
+            25 hours
         );
         (, bool live) = r2.rate();
         assertFalse(live); // inside the grace period
@@ -168,8 +182,12 @@ contract StockLegTest is Test {
         MockERC20 plain = new MockERC20("Plain", "PLN");
         vm.expectRevert();
         new ChainlinkStockRate(
-            address(plain), AggregatorV3Like(address(nvdaUsd)), AggregatorV3Like(address(ethUsd)),
-            AggregatorV3Like(address(0)), 25 hours, 25 hours
+            address(plain),
+            AggregatorV3Like(address(nvdaUsd)),
+            AggregatorV3Like(address(ethUsd)),
+            AggregatorV3Like(address(0)),
+            25 hours,
+            25 hours
         );
     }
 

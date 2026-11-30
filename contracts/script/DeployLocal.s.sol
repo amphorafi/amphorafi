@@ -28,13 +28,28 @@ contract DeployLocal is Script {
         AmphoraRegistry legList = new AmphoraRegistry(me);
         legList.listVault(address(vault), true);
         AmphoraFactory factory = new AmphoraFactory(
-            IPoolManager(address(manager)), IERC20(address(weth)), me, 500, legList,
-            new CoreDeployer(), new TokenDeployer(), new PoolDeployer(), new BondDeployer()
+            IPoolManager(address(manager)),
+            IERC20(address(weth)),
+            me,
+            500,
+            legList,
+            new CoreDeployer(),
+            new TokenDeployer(),
+            new PoolDeployer(),
+            new BondDeployer()
         );
 
         AmphoraCore.Config memory c = AmphoraCore.Config({
-            mintPremiumBps: 500, burnDiscountBps: 500, expansionBps: 30, creatorBps: 1000, feeBps: 0,
-            bondLiquidityBps: 5000, maxBondDiscountBps: 1000, fillBonusBps: 30, maxBondTerm: 90 days, minBondTerm: 7 days,
+            mintPremiumBps: 500,
+            burnDiscountBps: 500,
+            expansionBps: 30,
+            creatorBps: 1000,
+            feeBps: 0,
+            bondLiquidityBps: 5000,
+            maxBondDiscountBps: 1000,
+            fillBonusBps: 30,
+            maxBondTerm: 90 days,
+            minBondTerm: 7 days,
             initialPrice: 0.0001 ether
         });
         (, AmphoraFactory.Basket memory t) = factory.createBasket("Amphora", "AMP", new AmphoraCore.Leg[](0), c);
@@ -71,8 +86,12 @@ contract DeployLocal is Script {
     ) internal returns (address) {
         MockStock nvda = new MockStock("NVIDIA", "NVDA");
         ChainlinkStockRate nvdaRate = new ChainlinkStockRate(
-            address(nvda), AggregatorV3Like(address(new MockFeed(8, 200e8))),
-            AggregatorV3Like(address(new MockFeed(8, 4000e8))), AggregatorV3Like(address(0)), 25 hours, 25 hours
+            address(nvda),
+            AggregatorV3Like(address(new MockFeed(8, 200e8))),
+            AggregatorV3Like(address(new MockFeed(8, 4000e8))),
+            AggregatorV3Like(address(0)),
+            25 hours,
+            25 hours
         );
         legList.listRate(nvdaRate);
 

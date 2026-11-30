@@ -226,10 +226,7 @@ contract V4ReservePool is IReservePool, IUnlockCallback {
             (BalanceDelta delta,) = manager.modifyLiquidity(
                 _key,
                 ModifyLiquidityParams({
-                    tickLower: tickLower,
-                    tickUpper: tickUpper,
-                    liquidityDelta: int256(uint256(liq)),
-                    salt: bytes32(0)
+                    tickLower: tickLower, tickUpper: tickUpper, liquidityDelta: int256(uint256(liq)), salt: bytes32(0)
                 }),
                 ""
             );

@@ -8,6 +8,7 @@
 
 One token for any basket of assets you pick. Stock tokens, pool liquidity and vaults, carried together on Robinhood Chain.
 
+[![CI](https://github.com/amphorafi/amphorafi/actions/workflows/ci.yml/badge.svg)](https://github.com/amphorafi/amphorafi/actions/workflows/ci.yml)
 [![Robinhood Chain](https://img.shields.io/badge/Robinhood%20Chain-4663-ff6a2b?style=flat-square)](https://robin.etherscan.io)
 [![Solidity](https://img.shields.io/badge/Solidity-0.8.26-363636?style=flat-square&logo=solidity)](contracts)
 [![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs)](app)
@@ -95,6 +96,11 @@ amphora
 ```
 
 ## Run it locally
+
+```bash
+git clone --recurse-submodules https://github.com/amphorafi/amphorafi.git
+cd amphorafi
+```
 
 **App**
 

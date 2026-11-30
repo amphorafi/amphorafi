@@ -43,7 +43,7 @@ TICKER=NVDA STOCK_TOKEN=0x... LEG_LIST=0x... forge script script/ListStock.s.sol
 
 ## Build and test
 
-Dependencies come from npm (`npm install`), forge-std lives in `lib/`. Solidity 0.8.26.
+Dependencies come from npm (`npm install`). forge-std is a git submodule in `lib/` (`git submodule update --init`). Solidity 0.8.26.
 
 ```bash
 forge test --offline

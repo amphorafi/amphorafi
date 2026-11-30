@@ -31,7 +31,8 @@ contract TokenDeployer {
         returns (AmphoraToken token, StakedAmphora staked)
     {
         token = new AmphoraToken(name, symbol, core);
-        staked = new StakedAmphora(IERC20(address(token)), core, string.concat("Staked ", name), string.concat("s", symbol));
+        staked =
+            new StakedAmphora(IERC20(address(token)), core, string.concat("Staked ", name), string.concat("s", symbol));
     }
 }
 

@@ -70,7 +70,9 @@ contract AmphoraCore is ReentrancyGuard {
     event Filled(uint256 indexed leg, address indexed by, uint256 units, uint256 assetOut);
     event Drained(uint256 indexed leg, address indexed by, uint256 units, uint256 assetIn);
     event Expanded(uint256 epochs, uint256 amount, uint256 toStakers, uint256 toCreator, uint256 toFee);
-    event BondIssued(uint256 assetIn, uint256 principal, uint256 bondPrice, uint256 liquidityAsset, uint256 liquidityToken);
+    event BondIssued(
+        uint256 assetIn, uint256 principal, uint256 bondPrice, uint256 liquidityAsset, uint256 liquidityToken
+    );
     event Activated(uint256 initialPrice);
     event CreatorMoved(address to);
     event FeeRecipientMoved(address to);

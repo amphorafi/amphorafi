@@ -42,7 +42,8 @@ contract V4ReservePoolTest is Test {
             creatorBps: 1000,
             feeBps: 500,
             bondLiquidityBps: 5000,
-            maxBondDiscountBps: 1000, fillBonusBps: 30,
+            maxBondDiscountBps: 1000,
+            fillBonusBps: 30,
             maxBondTerm: 90 days,
             minBondTerm: 7 days,
             initialPrice: 0.001 ether
@@ -50,7 +51,9 @@ contract V4ReservePoolTest is Test {
         core = new AmphoraCore(IERC20(address(weth)), legs, c, makeAddr("creator"), makeAddr("fee"), address(this));
         token = new AmphoraToken("Amphora", "AMP", address(core));
         staked = new StakedAmphora(IERC20(address(token)), address(core), "Staked Amphora", "sAMP");
-        pool = new V4ReservePool(IPoolManager(address(manager)), IERC20(address(weth)), address(core), 3000, 60, 30 minutes, address(this));
+        pool = new V4ReservePool(
+            IPoolManager(address(manager)), IERC20(address(weth)), address(core), 3000, 60, 30 minutes, address(this)
+        );
         pool.setToken(IERC20(address(token)));
         bond = new AmphoraBond(core, staked, "Amphora Bond", "bAMP");
         core.wire(token, staked, pool, address(bond));

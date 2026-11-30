@@ -33,7 +33,8 @@ contract AmphoraTest is Test {
             creatorBps: 1000,
             feeBps: 500,
             bondLiquidityBps: 5000,
-            maxBondDiscountBps: 1000, fillBonusBps: 30,
+            maxBondDiscountBps: 1000,
+            fillBonusBps: 30,
             maxBondTerm: 90 days,
             minBondTerm: 7 days,
             initialPrice: 0.001 ether

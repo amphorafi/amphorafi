@@ -60,7 +60,8 @@ contract Deploy is Script {
                 creatorBps: 1000,
                 feeBps: 0, // set by the factory
                 bondLiquidityBps: 5000,
-                maxBondDiscountBps: 1000, fillBonusBps: 30,
+                maxBondDiscountBps: 1000,
+                fillBonusBps: 30,
                 maxBondTerm: 90 days,
                 minBondTerm: 7 days,
                 initialPrice: 0.0001 ether

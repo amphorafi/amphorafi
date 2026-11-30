@@ -27,7 +27,9 @@ contract AmphoraBond is ERC721, ReentrancyGuard {
     uint256 public nextId = 1;
     mapping(uint256 => Position) public positions;
 
-    event Bonded(uint256 indexed id, address indexed to, uint256 assetIn, uint256 principal, uint256 shares, uint256 term);
+    event Bonded(
+        uint256 indexed id, address indexed to, uint256 assetIn, uint256 principal, uint256 shares, uint256 term
+    );
     event Claimed(uint256 indexed id, address indexed to, uint256 shares);
 
     error NotOwner();
@@ -51,10 +53,7 @@ contract AmphoraBond is ERC721, ReentrancyGuard {
         (uint256 principal, uint256 shares) = core.issueBond(assetIn, term, minPrincipal);
         id = nextId++;
         positions[id] = Position({
-            shares: uint128(shares),
-            claimed: 0,
-            start: uint64(block.timestamp),
-            end: uint64(block.timestamp + term)
+            shares: uint128(shares), claimed: 0, start: uint64(block.timestamp), end: uint64(block.timestamp + term)
         });
         _safeMint(to, id);
         emit Bonded(id, to, assetIn, principal, shares, term);

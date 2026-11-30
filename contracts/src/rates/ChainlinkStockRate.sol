@@ -47,7 +47,9 @@ contract ChainlinkStockRate is IRateProvider {
         uint32 stockMaxAge_,
         uint32 ethMaxAge_
     ) {
-        if (token_ == address(0) || stockMaxAge_ == 0 || ethMaxAge_ == 0) revert BadSetup();
+        if (token_ == address(0) || stockMaxAge_ == 0 || ethMaxAge_ == 0) {
+            revert BadSetup();
+        }
         // Stock tokens and WETH both use 18 decimals, so a feed ratio is already a unit ratio.
         if (IERC20Metadata(token_).decimals() != 18) revert BadSetup();
         IScaledStockToken(token_).oraclePaused(); // must answer

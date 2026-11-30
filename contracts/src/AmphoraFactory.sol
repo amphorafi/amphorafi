@@ -50,7 +50,9 @@ contract AmphoraFactory {
     mapping(bytes32 symbolHash => bool) public symbolTaken;
 
     /// @dev The other parts of a basket are read from `basket(id)`.
-    event BasketCreated(uint256 indexed id, address indexed creator, address indexed core, address token, string symbol);
+    event BasketCreated(
+        uint256 indexed id, address indexed creator, address indexed core, address token, string symbol
+    );
 
     error TooManyLegs();
     error BadSymbol();
@@ -107,9 +109,8 @@ contract AmphoraFactory {
         b.createdAt = uint64(block.timestamp);
         b.core = coreDeployer.deploy(asset, legs, config, msg.sender, feeRecipient, address(this));
         (b.token, b.staked) = tokenDeployer.deploy(name, symbol, address(b.core));
-        b.pool = poolDeployer.deploy(
-            manager, asset, address(b.core), POOL_FEE, TICK_SPACING, TWAP_WINDOW, address(this)
-        );
+        b.pool =
+            poolDeployer.deploy(manager, asset, address(b.core), POOL_FEE, TICK_SPACING, TWAP_WINDOW, address(this));
         b.pool.setToken(IERC20(address(b.token)));
         b.bond = bondDeployer.deploy(b.core, b.staked, name, symbol);
         b.core.wire(b.token, b.staked, b.pool, address(b.bond));
