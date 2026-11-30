@@ -436,3 +436,13 @@ body::after {
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* 404 */
+.nf { position: relative; min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 96px 0 40px; overflow: hidden; }
+.nf-in { position: relative; display: flex; flex-direction: column; align-items: center; }
+.nf-mark { margin-bottom: 26px; animation: float 6s ease-in-out infinite; filter: drop-shadow(0 20px 40px rgba(212, 112, 63, 0.35)); }
+@keyframes float { 50% { transform: translateY(-10px) rotate(-3deg); } }
+.nf h1 { margin-top: 14px; font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 7vw, 92px); line-height: 1; letter-spacing: -0.035em; }
+.nf h1 em { font-style: italic; font-weight: 400; color: var(--clay); }
+.nf p { margin-top: 18px; color: var(--ink-2); font-size: 17px; }
+.nf .hero-actions { margin-top: 30px; }

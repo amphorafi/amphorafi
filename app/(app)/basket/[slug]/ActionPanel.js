@@ -109,8 +109,9 @@ export default function ActionPanel({ basket, onDone, onchain }) {
   const label = tab === 'Stake' ? mode : tab;
 
   return (
-    <aside className="ap" aria-label={`Take part in ${sym}`}>
-      <div className="ap-tabs" role="tablist">
+    <aside className="ap spot" aria-label={`Take part in ${sym}`}>
+      <div className="ap-tabs" role="tablist" style={{ '--at': TABS.indexOf(tab) }}>
+        <span className="ap-ind" aria-hidden="true" />
         {TABS.map((t) => (
           <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => { setTab(t); setStatus(null); }}>
             {t}
@@ -131,7 +132,7 @@ export default function ActionPanel({ basket, onDone, onchain }) {
           <div className="input">
             <input id="amt" inputMode="decimal" placeholder="0.0" value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^0-9.]/g, ''))} aria-invalid={invalid || tooMuch} />
             {paysAsset ? (
-              <select aria-label="Pay with" value={pay} onChange={(e) => setPay(e.target.value)} style={{ flex: 'none', borderLeft: '1px solid var(--rule)' }}>
+              <select aria-label="Pay with" value={pay} onChange={(e) => setPay(e.target.value)} className="pay">
                 <option>ETH</option>
                 <option>WETH</option>
               </select>
@@ -172,14 +173,13 @@ export default function ActionPanel({ basket, onDone, onchain }) {
         {!q && <p className="note">{RULES[tab]}</p>}
 
         {!address ? (
-          <button type="button" className="ab-btn" style={{ width: '100%', justifyContent: 'center', padding: 14 }} onClick={connect}>Connect wallet</button>
+          <button type="button" className="ab-btn ab-lg ab-full" onClick={connect}>Connect wallet</button>
         ) : !live ? (
           <button type="button" className="cta-off" disabled>{label} opening soon</button>
         ) : (
           <button
             type="button"
-            className="ab-btn"
-            style={{ width: '100%', justifyContent: 'center', padding: 14 }}
+            className="ab-btn ab-lg ab-full"
             onClick={submit}
             disabled={busy || !q || Boolean(q?.blocked) || invalid || tooMuch}
           >

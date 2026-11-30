@@ -7,8 +7,8 @@ export default function PortfolioPage() {
     <>
       <div className="ph">
         <div>
-          <span className="eyebrow mono">Portfolio</span>
-          <h1>Your positions.</h1>
+          <span className="eyebrow">Portfolio</span>
+          <h1>Your <em>positions.</em></h1>
         </div>
         <p>Basket tokens, staked units and bonds held by the connected wallet.</p>
       </div>

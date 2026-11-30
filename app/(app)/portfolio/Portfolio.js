@@ -74,7 +74,7 @@ export default function Portfolio() {
 
   if (!address) {
     return (
-      <div className="empty">
+      <div className="empty spot">
         <WeightMosaic legs={EMPTY} size="md" label="Empty portfolio" />
         <div>
           <h2>Connect to see your baskets.</h2>
@@ -90,10 +90,10 @@ export default function Portfolio() {
 
   if (!onchain || (rows && held.length === 0)) {
     return (
-      <div className="empty">
+      <div className="empty spot">
         <WeightMosaic legs={EMPTY} size="md" label="Empty portfolio" />
         <div>
-          <span className="eyebrow mono">{short(address)}</span>
+          <span className="chip mono">{short(address)}</span>
           <h2>No positions yet.</h2>
           <p>Pick a basket to mint, stake or bond. Every position you open will be listed here with its vesting and rewards.</p>
           <Link href="/explore" className="ab-btn">Browse baskets</Link>
@@ -106,8 +106,8 @@ export default function Portfolio() {
 
   return (
     <>
-      <span className="eyebrow mono">{short(address)}</span>
-      <table className="legs" style={{ marginBottom: 40 }}>
+      <span className="chip mono" style={{ marginBottom: 16 }}>{short(address)}</span>
+      <table className="ltable" style={{ marginBottom: 40 }}>
         <thead>
           <tr><th>Basket</th><th>Held</th><th>Staked</th><th>Bonds</th></tr>
         </thead>
@@ -126,7 +126,7 @@ export default function Portfolio() {
       {held.some((r) => r.bonds.length) && (
         <>
           <h2 className="sub-h">Bonds</h2>
-          <table className="legs">
+          <table className="ltable">
             <thead>
               <tr><th>Bond</th><th>Fully vested</th><th>Claimable now</th><th /></tr>
             </thead>

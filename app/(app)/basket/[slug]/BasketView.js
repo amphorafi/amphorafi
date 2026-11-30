@@ -19,7 +19,7 @@ export default function BasketView({ slug }) {
     return (
       <div className="ph">
         <div>
-          <Link href="/explore" className="eyebrow mono">← All baskets</Link>
+          <Link href="/explore" className="back mono">← All baskets</Link>
           <h1>Basket not found.</h1>
         </div>
       </div>
@@ -33,8 +33,8 @@ export default function BasketView({ slug }) {
     <>
       <div className="ph">
         <div>
-          <Link href="/explore" className="eyebrow mono">← All baskets</Link>
-          <h1>{b.name} <span className="tk mono" style={{ fontSize: 14, color: 'var(--ink-3)' }}>{b.ticker}</span></h1>
+          <Link href="/explore" className="back mono">← All baskets</Link>
+          <h1>{b.name} <span className="chip mono">{b.ticker}</span></h1>
         </div>
         <p>{b.blurb}</p>
       </div>
@@ -44,7 +44,7 @@ export default function BasketView({ slug }) {
           {live && (
             <>
               <h2 className="sub-h">Market</h2>
-              <dl className="facts" style={{ marginBottom: 40 }}>
+              <dl className="facts" style={{ marginBottom: 32 }}>
                 <div><dt>Status</dt><dd>{live.active ? 'Open' : 'Awaiting first bond'}</dd></div>
                 {live.hasStocks && <div><dt>Stock prices</dt><dd>{live.pricesLive ? 'Open' : 'Closed, orders use the pool'}</dd></div>}
                 <div><dt>Price, 30 min average</dt><dd>{live.active ? `${fmt(live.price, 6)} ETH` : `${fmt(live.config.initialPrice, 6)} ETH`}</dd></div>
@@ -56,10 +56,11 @@ export default function BasketView({ slug }) {
             </>
           )}
 
+          <section className="panel spot">
           <h2 className="sub-h">What it holds</h2>
           <div className="bd-comp">
             <WeightMosaic legs={b.legs} size="md" label={`${b.name} composition`} />
-            <table className="legs">
+            <table className="ltable">
               <thead>
                 <tr><th>Position</th><th>Type</th><th>Weight</th></tr>
               </thead>
@@ -74,6 +75,7 @@ export default function BasketView({ slug }) {
               </tbody>
             </table>
           </div>
+          </section>
 
           <h2 className="sub-h">Rules</h2>
           {live ? (
@@ -81,8 +83,8 @@ export default function BasketView({ slug }) {
               <div><dt>Shape</dt><dd>{SHAPE_NAMES[b.shape]}</dd></div>
               <div><dt>Rewards every 8 hours</dt><dd>{pct(live.config.expansionBps)} of supply</dd></div>
               <div><dt>Bond terms</dt><dd>{days(live.config.minBondTerm)} to {days(live.config.maxBondTerm)} days</dd></div>
-              <div><dt>Mint opens above backing</dt><dd>+{pct(live.config.mintPremiumBps)}</dd></div>
-              <div><dt>Burn opens below backing</dt><dd>−{pct(live.config.burnDiscountBps)}</dd></div>
+              <div><dt>Mint opens above backing</dt><dd>{pct(live.config.mintPremiumBps)} over</dd></div>
+              <div><dt>Burn opens below backing</dt><dd>{pct(live.config.burnDiscountBps)} under</dd></div>
               <div><dt>Longest bond discount</dt><dd>{pct(live.config.maxBondDiscountBps)}</dd></div>
               {live.hasStocks && <div><dt>Rebalancing reward</dt><dd>{pct(live.config.fillBonusBps)}</dd></div>}
             </dl>

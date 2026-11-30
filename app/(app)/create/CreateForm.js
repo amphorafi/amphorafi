@@ -132,8 +132,8 @@ export default function CreateForm() {
   return (
     <div className="cr">
       <form onSubmit={(e) => { e.preventDefault(); setChecked(true); }} noValidate>
-        <section className="cr-sec">
-          <h2><span>i.</span>Name it</h2>
+        <section className="cr-sec panel">
+          <h2><span>01</span>Name it</h2>
           <div className="row2">
             <div className="field">
               <label htmlFor="bname">Basket name</label>
@@ -143,7 +143,7 @@ export default function CreateForm() {
             <div className="field">
               <label htmlFor="bticker">Ticker</label>
               <div className="input">
-                <span className="unit" style={{ borderLeft: 0, borderRight: '1px solid var(--rule)' }}>$</span>
+                <span className="unit unit-pre">$</span>
                 <input id="bticker" value={ticker} placeholder="CMPT" maxLength={6} onChange={(e) => { setTicker(e.target.value.toUpperCase().replace(/[^A-Z]/g, '')); setChecked(false); }} />
               </div>
               {checked && errors.ticker && <span className="err">{errors.ticker}</span>}
@@ -151,8 +151,8 @@ export default function CreateForm() {
           </div>
         </section>
 
-        <section className="cr-sec">
-          <h2><span>ii.</span>Pick a shape</h2>
+        <section className="cr-sec panel">
+          <h2><span>02</span>Pick a shape</h2>
           <div className="shapes" role="radiogroup" aria-label="Basket shape">
             {SHAPES.map((s) => (
               <button key={s.id} type="button" role="radio" aria-checked={shape === s.id} className={shape === s.id ? 'on' : ''} onClick={() => { setShape(s.id); setChecked(false); }}>
@@ -163,8 +163,8 @@ export default function CreateForm() {
           </div>
         </section>
 
-        <section className="cr-sec">
-          <h2><span>iii.</span>Set the positions</h2>
+        <section className="cr-sec panel">
+          <h2><span>03</span>Set the positions</h2>
           {legs.map((l, i) => (
             <div className="leg-row" key={i}>
               <span className="sw" style={{ background: legColor(asLeg(l), i) }} />
@@ -222,8 +222,8 @@ export default function CreateForm() {
         </section>
 
         {ONCHAIN && (
-          <section className="cr-sec">
-            <h2><span>iv.</span>Set the starting price</h2>
+          <section className="cr-sec panel">
+            <h2><span>04</span>Set the starting price</h2>
             <div className="row2">
               <div className="field">
                 <label htmlFor="sprice">ETH per token at the first bond</label>
@@ -240,7 +240,7 @@ export default function CreateForm() {
           </section>
         )}
 
-        <button type="submit" className="ab-btn" style={{ padding: '14px 22px' }}>Review basket</button>
+        <button type="submit" className="ab-btn ab-lg magnet">Review basket</button>
         {checked && ok && (
           <p className="note" style={{ marginTop: 14, color: 'var(--olive)' }}>
             Everything checks out. ${ticker} is ready to deploy.
@@ -248,8 +248,8 @@ export default function CreateForm() {
         )}
       </form>
 
-      <aside className="preview" aria-label="Basket preview">
-        <span className="eyebrow mono">Your basket</span>
+      <aside className="preview panel spot" aria-label="Basket preview">
+        <span className="eyebrow">Your basket</span>
         <WeightMosaic legs={allLegs} size="md" label="Your basket composition" />
         <p className="pv-name">{name.trim() || 'Untitled basket'}</p>
         <dl>
@@ -259,9 +259,9 @@ export default function CreateForm() {
           <div><dt>{ONCHAIN ? 'Cash in treasury' : 'Own token in reserve'}</dt><dd>{Number(reserve) || 0}%</dd></div>
         </dl>
         {!address ? (
-          <button type="button" className="ab-btn" style={{ justifyContent: 'center', padding: 14 }} onClick={connect}>Connect wallet</button>
+          <button type="button" className="ab-btn ab-lg ab-full" onClick={connect}>Connect wallet</button>
         ) : ONCHAIN ? (
-          <button type="button" className="ab-btn" style={{ justifyContent: 'center', padding: 14 }} onClick={deployBasket} disabled={deploy?.kind === 'info'}>
+          <button type="button" className="ab-btn ab-lg ab-full" onClick={deployBasket} disabled={deploy?.kind === 'info'}>
             {deploy?.kind === 'info' ? 'Working…' : `Deploy $${ticker || 'TICKER'}`}
           </button>
         ) : (
