@@ -528,3 +528,25 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .orbit, .pot-band, .wheel span, .kiln-glow { animation: none; }
 }
+
+/* $AMP contract address */
+.ca { display: flex; align-items: center; gap: 12px; max-width: 100%; margin-top: 22px; padding: 6px 6px 6px 16px; border: 1px solid var(--line-2); border-radius: 999px; background: linear-gradient(90deg, rgba(255, 106, 43, 0.12), rgba(251, 244, 232, 0.03) 60%); color: var(--ink); width: fit-content; }
+.ca-label { flex: none; font-size: 11px; letter-spacing: 0.12em; color: var(--clay); }
+.ca-addr { text-transform: none; letter-spacing: 0.01em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; color: var(--ink); }
+a.ca-addr:hover { color: var(--clay); }
+.ca-short { display: none; }
+.ca-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--terracotta); color: #1a0f08; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.25s var(--ease), transform 0.25s var(--ease); }
+.ca-btn:hover { background: var(--clay); }
+.ca-btn:active { transform: scale(0.96); }
+.ca-btn.done { background: var(--olive); }
+.ca-soon { transition: border-color 0.3s var(--ease); }
+.ca-soon:hover { border-color: var(--terracotta); }
+.ca-soon .ca-addr { font-family: var(--sans); color: var(--ink-2); }
+.ca-soon .ca-btn { width: 34px; padding: 0; justify-content: center; }
+.ca-foot { margin-top: 20px; }
+.ca-page { margin: -8px 0 28px; }
+@media (max-width: 1000px) { .hero-copy .ca { margin-inline: auto; } }
+@media (max-width: 720px) {
+  .ca-full { display: none; }
+  .ca-short { display: inline; }
+}

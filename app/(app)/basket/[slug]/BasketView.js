@@ -6,6 +6,7 @@ import { VesselSvg } from '../../../components/Composition';
 import { useBasket, fmt } from '../../../../lib/amphora';
 import { EXPLORER } from '../../../../lib/chain';
 import ActionPanel from './ActionPanel';
+import CaBox from '../../../components/CaBox';
 
 const days = (s) => Math.round(Number(s) / 86400);
 const pct = (bps) => `${(Number(bps) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 })}%`;
@@ -38,6 +39,7 @@ export default function BasketView({ slug }) {
         </div>
         <p>{b.blurb}</p>
       </div>
+      {slug === 'amphora' && <CaBox className="ca-page" />}
 
       <div className="bd">
         <div>

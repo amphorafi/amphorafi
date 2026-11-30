@@ -4,6 +4,7 @@ import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
 import Vessel from './components/Vessel';
 import Kiln from './components/Kiln';
+import CaBox from './components/CaBox';
 import Walkthrough from './components/Walkthrough';
 import { Motion, CountUp, ScrollWords } from './components/Motion';
 import { BlurText, Marquee } from './components/Text';
@@ -85,6 +86,7 @@ export default function Home() {
                   <li><b>Hold</b> one token, self custody</li>
                   <li><b>Bond</b> for discounted $AMP</li>
                 </ul>
+                <CaBox className="fade-in" />
               </div>
               <Kiln assets={orbit} />
             </div>

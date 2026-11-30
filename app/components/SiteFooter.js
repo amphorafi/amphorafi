@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Mark from './Mark';
+import CaBox from './CaBox';
 import { XIcon, X_URL, X_HANDLE, GitHubIcon, GITHUB_URL } from './Social';
 
 export default function SiteFooter() {
@@ -13,6 +14,7 @@ export default function SiteFooter() {
               <Mark size={24} />
               <span className="brand-word" style={{ fontSize: 22 }}>Amphora</span>
             </Link>
+            <CaBox className="ca-foot" />
           </div>
           <div className="foot-col">
             <h4 className="eyebrow">Protocol</h4>
