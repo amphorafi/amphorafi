@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Mark from './Mark';
+import { XButton } from './Social';
 
 const NAV = [
   { href: '/explore', label: 'Explore' },
@@ -35,6 +36,7 @@ export default function SiteHeader() {
         </nav>
         <div className="top-cta">
           <span className="tag"><i />$AMP</span>
+          <XButton />
           <Link href="/explore" className="btn btn-glaze btn-sm magnet"><span>Launch app</span></Link>
         </div>
       </div>

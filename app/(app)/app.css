@@ -17,7 +17,7 @@
 .rail-card .rail-go { margin-top: 6px; color: var(--clay); font-weight: 500; }
 .rail-card .arr { display: inline-block; transition: transform 0.3s var(--ease); }
 .rail-card:hover .arr { transform: translateX(4px); }
-.rail-foot { display: flex; flex-direction: column; gap: 12px; font-size: 13px; color: var(--ink-3); padding: 0 8px; }
+.rail-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-3); padding: 0 8px; }
 .rail-back:hover { color: var(--ink); }
 .dock { display: none; }
 

@@ -184,7 +184,16 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Footer ---------- */
 .foot { margin-top: clamp(96px, 12vw, 160px); border-top: 1px solid var(--line); padding: clamp(48px, 7vw, 80px) 0 32px; }
-.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+.foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr 1fr; gap: 40px; }
+.xbtn { display: inline-grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease); }
+.xbtn:hover { border-color: var(--terracotta); background: rgba(212, 112, 63, 0.14); color: #fff; }
+.xbtn-sm { width: 32px; height: 32px; }
+.xbtn-sm svg { width: 13px; height: 13px; }
+.xfollow { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); transition: border-color 0.3s var(--ease); }
+.xfollow:hover { border-color: var(--terracotta); }
+.xfollow-ic { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 999px; background: var(--ink); color: var(--paper); }
+.xfollow b { display: block; font-weight: 500; font-size: 15px; color: var(--ink); }
+.xfollow small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink-3); }
 .foot-line { font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.025em; }
 .foot-line em { font-style: italic; font-weight: 400; color: var(--clay); }
 .foot-brand { margin-top: 22px; }

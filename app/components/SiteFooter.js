@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Mark from './Mark';
+import { XIcon, X_URL, X_HANDLE } from './Social';
 
 export default function SiteFooter() {
   return (
@@ -21,6 +22,13 @@ export default function SiteFooter() {
               <li><Link href="/create">Create a basket</Link></li>
               <li><Link href="/learn">How baskets work</Link></li>
             </ul>
+          </div>
+          <div className="foot-col">
+            <h4 className="eyebrow">Follow</h4>
+            <a href={X_URL} target="_blank" rel="noopener noreferrer" className="xfollow spot">
+              <span className="xfollow-ic"><XIcon size={16} /></span>
+              <span><b>@{X_HANDLE}</b><small>Updates and new baskets on X</small></span>
+            </a>
           </div>
           <div className="foot-col">
             <h4 className="eyebrow">The fine print</h4>
