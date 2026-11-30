@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { SHAPE_NAMES, legColor } from '../../../baskets';
-import WeightMosaic from '../../../components/WeightMosaic';
+import { VesselSvg } from '../../../components/Composition';
 import { useBasket, fmt } from '../../../../lib/amphora';
 import { EXPLORER } from '../../../../lib/chain';
 import ActionPanel from './ActionPanel';
@@ -59,7 +59,7 @@ export default function BasketView({ slug }) {
           <section className="panel spot">
           <h2 className="sub-h">What it holds</h2>
           <div className="bd-comp">
-            <WeightMosaic legs={b.legs} size="md" label={`${b.name} composition`} />
+            <div className="comp-fig"><VesselSvg legs={b.legs} label={`${b.name} drawn as a vessel, filled by weight`} /></div>
             <table className="ltable">
               <thead>
                 <tr><th>Position</th><th>Type</th><th>Weight</th></tr>

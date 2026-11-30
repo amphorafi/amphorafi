@@ -91,7 +91,7 @@ export default function Learn() {
                 ))}
               </div>
               <p className="fig-cap mono" style={{ paddingTop: 24 }}>
-                <span>Umber tiles are the basket token itself, sitting in its own reserve.</span>
+                <span>Umber is the basket token itself, sitting in its own reserve.</span>
               </p>
             </div>
           </div>

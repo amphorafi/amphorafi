@@ -3,14 +3,13 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useWallet, short } from '../../components/Wallet';
-import WeightMosaic from '../../components/WeightMosaic';
+import { Ring } from '../../components/Composition';
 import { publicClient } from '../../../lib/client';
 import { tokenAbi, stakedAbi, bondAbi } from '../../../lib/contracts';
 import { useBaskets, fmt } from '../../../lib/amphora';
 import { runSteps, friendly } from '../../../lib/tx';
 import { EXPLORER } from '../../../lib/chain';
 
-const EMPTY = [{ name: 'Empty', kind: 'Cash', weight: 100 }];
 const MAX_SCAN = 300n;
 
 async function readPositions(baskets, address) {
@@ -75,7 +74,7 @@ export default function Portfolio() {
   if (!address) {
     return (
       <div className="empty spot">
-        <WeightMosaic legs={EMPTY} size="md" label="Empty portfolio" />
+        <Ring legs={[{ name: 'Empty', kind: 'Cash', weight: 100, color: 'var(--rule)' }]} value="0" caption="POSITIONS" size={150} label="Empty portfolio" />
         <div>
           <h2>Connect to see your baskets.</h2>
           <p>Your basket tokens, staked positions and bonds all show up here once your wallet is connected.</p>
@@ -91,7 +90,7 @@ export default function Portfolio() {
   if (!onchain || (rows && held.length === 0)) {
     return (
       <div className="empty spot">
-        <WeightMosaic legs={EMPTY} size="md" label="Empty portfolio" />
+        <Ring legs={[{ name: 'Empty', kind: 'Cash', weight: 100, color: 'var(--rule)' }]} value="0" caption="POSITIONS" size={150} label="Empty portfolio" />
         <div>
           <span className="chip mono">{short(address)}</span>
           <h2>No positions yet.</h2>

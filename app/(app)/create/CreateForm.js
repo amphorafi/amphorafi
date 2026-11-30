@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { parseUnits } from 'viem';
 import { SHAPE_NAMES, legColor, ASSETS as ALL_ASSETS, ASSET_GROUPS, getAsset } from '../../baskets';
-import WeightMosaic from '../../components/WeightMosaic';
+import { VesselSvg, colored } from '../../components/Composition';
 import { useWallet } from '../../components/Wallet';
 import { ONCHAIN, FACTORY, VAULTS, STOCKS, legAddress, factoryAbi, legListAbi } from '../../../lib/contracts';
 import { publicClient } from '../../../lib/client';
@@ -42,7 +42,7 @@ const START = [
 
 function asLeg(l) {
   const a = getAsset(l.sym);
-  return { name: a ? `${a.sym} · ${a.name}` : '', kind: a ? a.kind : 'Stock', weight: Number(l.weight) || 0 };
+  return { name: a ? (a.name === a.sym ? a.sym : `${a.sym} · ${a.name}`) : '', kind: a ? a.kind : 'Stock', weight: Number(l.weight) || 0 };
 }
 
 /// Leg arguments for the factory. Vaults go in as they are; each stock token takes the price source the
@@ -175,7 +175,7 @@ export default function CreateForm() {
                     <optgroup key={g.kind} label={g.label}>
                       {ASSETS.filter((a) => a.kind === g.kind).map((a) => (
                         <option key={a.sym} value={a.sym} disabled={a.sym !== l.sym && syms.includes(a.sym)}>
-                          {a.sym} · {a.name}
+                          {a.name === a.sym ? a.sym : `${a.sym} · ${a.name}`}
                         </option>
                       ))}
                     </optgroup>
@@ -250,8 +250,17 @@ export default function CreateForm() {
 
       <aside className="preview panel spot" aria-label="Basket preview">
         <span className="eyebrow">Your basket</span>
-        <WeightMosaic legs={allLegs} size="md" label="Your basket composition" />
         <p className="pv-name">{name.trim() || 'Untitled basket'}</p>
+        <div className="pv-fig"><VesselSvg legs={allLegs} label="Your basket drawn as a vessel" /></div>
+        <ul className="pv-legs">
+          {colored(allLegs).map((l, i) => (
+            <li key={i}>
+              <span className="sw" style={{ background: l.color }} />
+              <span className="pv-n">{l.name || 'Pick an asset'}</span>
+              <span className="pv-w">{Number(l.weight) || 0}%</span>
+            </li>
+          ))}
+        </ul>
         <dl>
           <div><dt>Ticker</dt><dd className="mono">${ticker || 'TICKER'}</dd></div>
           <div><dt>Shape</dt><dd>{SHAPE_NAMES[shape]}</dd></div>

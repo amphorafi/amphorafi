@@ -10,7 +10,7 @@ export default function CreatePage() {
           <span className="eyebrow">Create</span>
           <h1>Lay out a <em>basket.</em></h1>
         </div>
-        <p>Name it, pick a shape and set the weights. The mosaic on the right redraws as you go, one tile per percent.</p>
+        <p>Name it, pick a shape and set the weights. The vessel on the right fills as you go, one band per position.</p>
       </div>
       <CreateForm />
     </>

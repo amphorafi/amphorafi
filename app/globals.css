@@ -221,13 +221,13 @@ button { font: inherit; color: inherit; }
 .ledger .hold { font-family: var(--mono); font-size: 13px; color: var(--ink); }
 
 .figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 8px; }
-.fig svg { width: 100%; height: auto; display: block; background: var(--grout); border-radius: 12px; }
+.shape-fig { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 18px; background: radial-gradient(circle at 50% 45%, rgba(212, 112, 63, 0.1), transparent 65%), var(--card); transition: border-color 0.3s; }
+.fig:hover .shape-fig { border-color: var(--line-2); }
+.shape-fig svg { width: 62%; height: auto; }
 .fig figcaption { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
 .fig .fig-no { color: var(--ink-3); }
 .fig h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.1; }
 .fig p { color: var(--ink-2); font-size: 14px; }
-.fig rect.t { transition: transform 0.5s var(--ease); transform-box: fill-box; transform-origin: center; }
-.fig:hover rect.t:nth-child(3n) { transform: scale(0.8); }
 .fig-cap { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0 0; color: var(--ink-3); }
 
 .spread { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
@@ -446,3 +446,13 @@ html.lenis, html.lenis body { height: auto; }
 .nf h1 em { font-style: italic; font-weight: 400; color: var(--clay); }
 .nf p { margin-top: 18px; color: var(--ink-2); font-size: 17px; }
 .nf .hero-actions { margin-top: 30px; }
+
+/* Composition charts */
+.ring { display: block; overflow: visible; }
+.ring-v { font-family: var(--serif); font-size: 30px; font-weight: 500; fill: var(--ink); font-variation-settings: 'SOFT' 50; }
+.ring-c { font-family: var(--mono); font-size: 7.5px; letter-spacing: 0.16em; fill: var(--ink-3); }
+.ring-seg { animation: ringIn 1.2s var(--ease) both; animation-delay: calc(var(--i) * 90ms); transition: opacity 0.3s; }
+@keyframes ringIn { from { stroke-dasharray: 0 400; } }
+.vsvg { display: block; width: 100%; height: auto; overflow: visible; }
+.vsvg rect.band, .vsvg rect.seam { transition: y 0.7s var(--ease), height 0.7s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .ring-seg { animation: none !important; } }

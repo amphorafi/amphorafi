@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { SHAPE_NAMES } from '../baskets';
-import WeightMosaic from '../components/WeightMosaic';
+import { Ring } from '../components/Composition';
 import { useBaskets, fmt } from '../../lib/amphora';
 
 function Skeleton() {
@@ -21,7 +21,7 @@ export default function BasketList() {
   if (baskets.length === 0) {
     return (
       <div className="empty spot">
-        <WeightMosaic legs={[{ name: 'Empty', kind: 'Cash', weight: 100 }]} size="md" label="No baskets" />
+        <Ring legs={[{ name: 'Empty', kind: 'Cash', weight: 100, color: 'var(--rule)' }]} value="0" caption="BASKETS" size={150} label="No baskets" />
         <div>
           <h2>No baskets yet.</h2>
           <p>Be the first to lay one out. Its first bond opens the market.</p>
@@ -38,7 +38,7 @@ export default function BasketList() {
         const feat = b.ticker === '$AMP';
         return (
           <Link key={b.slug} href={`/basket/${b.slug}`} className={`bcell spot${feat ? ' feat' : ''}`} style={{ '--i': i }}>
-            <WeightMosaic legs={b.legs} size={feat ? 'md' : 'sm'} label={`${b.name} composition`} />
+            <div className="bcell-fig"><Ring legs={b.legs} value={b.legs.length} caption="POSITIONS" size={feat ? 168 : 112} label={`${b.name} composition`} /></div>
             <div className="bcell-body">
               <div className="bcell-top">
                 <span className="chip mono">{b.ticker}</span>
@@ -54,10 +54,6 @@ export default function BasketList() {
                 <div>
                   <dt className="mono">{onchain ? 'Backing' : 'Own token'}</dt>
                   <dd>{onchain ? `${fmt(b.live.backing, 6)} ETH` : `${reserve}% of reserve`}</dd>
-                </div>
-                <div>
-                  <dt className="mono">Positions</dt>
-                  <dd>{b.legs.length}</dd>
                 </div>
               </dl>
               <span className="bcell-go">Open basket <span className="arr">→</span></span>
