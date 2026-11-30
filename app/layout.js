@@ -10,7 +10,7 @@ export const metadata = {
   description: 'Amphora carries a basket of stock tokens, pool liquidity and vaults as one token on Robinhood Chain. Anyone can create one. Token: $AMP.',
 };
 
-export const viewport = { themeColor: '#13100d' };
+export const viewport = { themeColor: '#0d0a08' };
 
 export default function RootLayout({ children }) {
   return (

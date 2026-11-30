@@ -3,6 +3,7 @@ import Reveal from './components/Reveal';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
 import Vessel from './components/Vessel';
+import Kiln from './components/Kiln';
 import Walkthrough from './components/Walkthrough';
 import { Motion, CountUp, ScrollWords } from './components/Motion';
 import { BlurText, Marquee } from './components/Text';
@@ -48,6 +49,7 @@ export default function Home() {
   const example = BASKETS[1];
   const stocks = example.legs.filter((l) => l.kind === 'Stock');
   const reserve = example.legs.find((l) => l.kind === 'Reserve');
+  const orbit = ['AAPL', 'NVDA', 'ETH/USDC', 'TSLA', 'HOOD', 'SPY', 'MSFT', 'COIN', 'AMD'].map((sym) => ASSETS.find((a) => a.sym === sym)).filter(Boolean);
   const strip = ASSETS.map((a) => ({ sym: a.sym, name: a.name, color: KIND_COLOR[a.kind] }));
 
   return (
@@ -64,17 +66,27 @@ export default function Home() {
             <span className="dots" />
           </div>
           <div className="wrap">
-            <span className="pill mono fade-in"><i /><span className="shiny">A basket token on Robinhood Chain</span></span>
-            <BlurText as="h1" delay={150} lines={[{ text: 'Your whole basket,' }, { text: 'in one vessel.', em: true }]} />
-            <p className="hero-sub fade-in">
-              One token for any basket of assets you pick. Stock tokens, pool liquidity and vaults, carried together.
-              Anyone can create one, anyone can hold one.
-            </p>
-            <div className="hero-actions fade-in">
-              <Link href="/explore" className="btn btn-glaze star magnet">
-                <span>Explore baskets</span> <span className="arr">→</span>
-              </Link>
-              <Link href="/create" className="btn btn-line magnet">Create a basket</Link>
+            <div className="hero-grid">
+              <div className="hero-copy">
+                <span className="pill mono fade-in"><i /><span className="shiny">A basket token on Robinhood Chain</span></span>
+                <BlurText as="h1" delay={150} lines={[{ text: 'Your whole basket,' }, { text: 'in one vessel.', em: true }]} />
+                <p className="hero-sub fade-in">
+                  One token for any basket of assets you pick. Stock tokens, pool liquidity and vaults, carried together.
+                  Anyone can create one, anyone can hold one.
+                </p>
+                <div className="hero-actions fade-in">
+                  <Link href="/explore" className="btn btn-glaze star magnet">
+                    <span>Explore baskets</span> <span className="arr">→</span>
+                  </Link>
+                  <Link href="/create" className="btn btn-line magnet">Create a basket</Link>
+                </div>
+                <ul className="hero-proof fade-in">
+                  <li><b>Mint</b> in one transaction</li>
+                  <li><b>Hold</b> one token, self custody</li>
+                  <li><b>Bond</b> for discounted $AMP</li>
+                </ul>
+              </div>
+              <Kiln assets={orbit} />
             </div>
 
             <div className="vessel-panel tilt spot">

@@ -111,7 +111,7 @@ export function WalletProvider({ children }) {
     <PrivyProvider
       appId={APP_ID}
       config={{
-        appearance: { theme: 'dark', accentColor: '#D4703F', logo: '/amphora-mark.svg', landingHeader: 'Sign in to Amphora' },
+        appearance: { theme: 'dark', accentColor: '#FF6A2B', logo: '/amphora-mark.svg', landingHeader: 'Sign in to Amphora' },
         loginMethods: ['wallet', 'email', 'google', 'twitter'],
         defaultChain: robinhood,
         supportedChains: [robinhood],
