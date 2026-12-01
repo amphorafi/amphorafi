@@ -3,7 +3,7 @@ export const X_URL = `https://x.com/${X_HANDLE}`;
 export const GITHUB_URL = 'https://github.com/amphorafi/amphorafi';
 
 // The $AMP token on Elysium. Paste the address here (or set NEXT_PUBLIC_AMP_CA).
-const AMP_CA_CODE = 'Coming Soon';
+const AMP_CA_CODE = '0x7afc48d46b4388500451f70501d8c3d919151aa7';
 const isAddr = (a) => /^0x[0-9a-fA-F]{40}$/.test(a);
 const envCA = String(process.env.NEXT_PUBLIC_AMP_CA || '').trim();
 export const AMP_CA = isAddr(AMP_CA_CODE) ? AMP_CA_CODE : isAddr(envCA) ? envCA : '';
