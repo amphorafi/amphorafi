@@ -37,7 +37,7 @@ export default function Learn() {
               <p className="lead reveal">A basket you would otherwise build by hand, <em>held as one piece.</em></p>
               <div className="cols-2 reveal">
                 <p>
-                  Holding a spread of stock tokens, a stable lending position and some pool liquidity means many
+                  Holding a spread of Elysium tokens, a stable lending position and some pool liquidity means many
                   transactions, many approvals and many things to watch. Amphora carries them in one token with fixed rules.
                 </p>
                 <p>
@@ -104,18 +104,17 @@ export default function Learn() {
               <div className="rule" />
               <div className="spread">
                 <div className="reveal">
-                  <p className="pull">Stocks that trade at 3&nbsp;a.m. need baskets that <em>price</em> at 3&nbsp;a.m.</p>
+                  <p className="pull">A chain with fast blocks needs baskets that <em>price</em> every block.</p>
                   <div className="dial">
                     <svg viewBox="0 0 150 150" aria-hidden="true">
                       <circle cx="75" cy="75" r="72" fill="none" stroke="var(--line-2)" strokeWidth="1" />
-                      <path d="M75 3 A72 72 0 0 1 147 75 L75 75 Z" fill="var(--slate)" opacity="0.22" />
                       {Array.from({ length: 24 }).map((_, i) => (
                         <line key={i} x1="75" y1="7" x2="75" y2={i % 6 === 0 ? 18 : 12} stroke="var(--ink-3)" strokeWidth="1" transform={`rotate(${i * 15} 75 75)`} />
                       ))}
                       <line className="hand" x1="75" y1="75" x2="75" y2="16" stroke="var(--terracotta)" strokeWidth="2" />
                       <circle cx="75" cy="75" r="3" fill="var(--ink)" />
                     </svg>
-                    <p>The shaded quarter is when US exchanges are open. The rest of the day, a basket still has to answer what it is worth.</p>
+                    <p>Elysium never closes. Around the clock, a basket answers what it is worth from the pools it holds.</p>
                   </div>
                 </div>
                 <ul className="points reveal">

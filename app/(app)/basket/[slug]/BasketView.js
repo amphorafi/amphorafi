@@ -48,7 +48,7 @@ export default function BasketView({ slug }) {
               <h2 className="sub-h">Market</h2>
               <dl className="facts" style={{ marginBottom: 32 }}>
                 <div><dt>Status</dt><dd>{live.active ? 'Open' : 'Awaiting first bond'}</dd></div>
-                {live.hasStocks && <div><dt>Stock prices</dt><dd>{live.pricesLive ? 'Open' : 'Closed, orders use the pool'}</dd></div>}
+                {live.hasStocks && <div><dt>Token prices</dt><dd>{live.pricesLive ? 'Fresh' : 'Refreshing, orders use the pool'}</dd></div>}
                 <div><dt>Price, 30 min average</dt><dd>{live.active ? `${fmt(live.price, 6)} HYPE` : `${fmt(live.config.initialPrice, 6)} HYPE`}</dd></div>
                 <div><dt>Backing per token</dt><dd>{fmt(live.backing, 6)} HYPE</dd></div>
                 <div><dt>Treasury</dt><dd>{fmt(live.treasury, 4)} HYPE</dd></div>

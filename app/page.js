@@ -11,7 +11,7 @@ import { Motion, CountUp, ScrollWords } from './components/Motion';
 import { BlurText, Marquee } from './components/Text';
 import { BASKETS, ASSETS, legColor } from './baskets';
 
-const KIND_COLOR = { Stock: 'var(--terracotta)', Pool: 'var(--slate)', Vault: 'var(--ochre)', Cash: 'var(--olive)' };
+const KIND_COLOR = { Token: 'var(--terracotta)', Pool: 'var(--slate)', Vault: 'var(--ochre)', Cash: 'var(--olive)' };
 
 const ICONS = {
   mint: <path d="M14 4C14 4 7 12 7 17a7 7 0 0 0 14 0C21 12 14 4 14 4Z" />,
@@ -49,9 +49,10 @@ function WeightBar({ legs }) {
 export default function Home() {
   const own = BASKETS[0];
   const example = BASKETS[1];
-  const stocks = example.legs.filter((l) => l.kind === 'Stock');
+  const tokens = example.legs.filter((l) => l.kind === 'Token');
+  const others = example.legs.filter((l) => l.kind !== 'Token' && l.kind !== 'Reserve');
   const reserve = example.legs.find((l) => l.kind === 'Reserve');
-  const orbit = ['AAPL', 'NVDA', 'ETH/USDG', 'TSLA', 'HOOD', 'SPY', 'MSFT', 'COIN', 'AMD'].map((sym) => ASSETS.find((a) => a.sym === sym)).filter(Boolean);
+  const orbit = ['WHYPE', 'KNTQ', 'HYPE/USDC', 'MONTRA', 'vUSDC', 'KNTQ/HYPE', 'USDC', 'MONTRA/HYPE', 'vHYPE'].map((sym) => ASSETS.find((a) => a.sym === sym)).filter(Boolean);
   const strip = ASSETS.map((a) => ({ sym: a.sym, name: a.name, color: KIND_COLOR[a.kind] }));
 
   return (
@@ -92,7 +93,7 @@ export default function Home() {
                   as="p"
                   className="hero-sub"
                   delay={700}
-                  lines={[{ text: 'One token for any basket of assets you pick. Stock tokens, pool liquidity and vaults, carried together. Anyone can create one, anyone can hold one.' }]}
+                  lines={[{ text: 'One token for any basket of assets you pick. Elysium tokens, pool liquidity and vaults, carried together. Anyone can create one, anyone can hold one.' }]}
                 />
                 <div className="hero-actions fade-in">
                   <Link href="/explore" className="btn btn-glaze star magnet">
@@ -141,7 +142,7 @@ export default function Home() {
           <div className="wrap">
             <ScrollWords
               accent={[26, 27, 28]}
-              text="Holding stock tokens, pool liquidity and a lending vault by hand means many trades, many approvals and many screens to watch. Amphora carries all of it in one token, with rules written once and kept."
+              text="Holding HYPE, KNTQ, pool liquidity and a lending vault by hand means many trades, many approvals and many screens to watch. Amphora carries all of it in one token, with rules written once and kept."
             />
           </div>
         </section>
@@ -200,10 +201,10 @@ export default function Home() {
                   </div>
                 </div>
                 <ul>
-                  {stocks.slice(0, 3).map((l, i) => (
+                  {tokens.slice(0, 3).map((l, i) => (
                     <li key={l.name}><span><i style={{ background: legColor(l, i) }} />{l.name}</span><em>{l.weight}%</em></li>
                   ))}
-                  <li><span><i style={{ background: 'var(--olive)' }} />{stocks.length - 3} more stock tokens</span><em>{(stocks.length - 3) * stocks[0].weight}%</em></li>
+                  <li><span><i style={{ background: 'var(--olive)' }} />{others.length} pool positions</span><em>{others.reduce((s, l) => s + l.weight, 0)}%</em></li>
                   {reserve && <li><span><i style={{ background: legColor(reserve, 0) }} />{reserve.name}</span><em>{reserve.weight}%</em></li>}
                 </ul>
                 <Link href={`/basket/${example.slug}`} className="btn btn-line">See this basket <span className="arr">→</span></Link>

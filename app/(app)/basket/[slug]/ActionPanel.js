@@ -14,7 +14,7 @@ const TABS = ['Mint', 'Stake', 'Bond', 'Exit'];
 const DAY = 86400;
 
 const RULES = {
-  Mint: 'Above the gate, new tokens are issued at the 30 minute average price and your ETH joins the treasury. Otherwise the order swaps through the pool.',
+  Mint: 'Above the gate, new tokens are issued at the 30 minute average price and your HYPE joins the treasury. Otherwise the order swaps through the pool.',
   Stake: 'Staked units stay one for one with the token and grow at each eight hour mark.',
   Bond: 'Pay now at a discount set by your term. Your tokens are staked from day one and release in a straight line.',
   Exit: 'Below the gate, tokens burn against the treasury at backing. Otherwise the order swaps through the pool.',
@@ -50,7 +50,7 @@ export default function ActionPanel({ basket, onDone, onchain }) {
   const sym = basket.ticker;
   const [tab, setTab] = useState(live && !live.active ? 'Bond' : 'Mint');
   const [mode, setMode] = useState('Stake');
-  const [pay, setPay] = useState('ETH');
+  const [pay, setPay] = useState('HYPE');
   const [amount, setAmount] = useState('');
   const [termDays, setTermDays] = useState(30);
   const [status, setStatus] = useState(null);
@@ -78,7 +78,7 @@ export default function ActionPanel({ basket, onDone, onchain }) {
   const available = !balances
     ? null
     : paysAsset
-      ? pay === 'ETH' ? balances.eth : balances.weth
+      ? pay === 'HYPE' ? balances.eth : balances.weth
       : tab === 'Stake' && mode === 'Unstake' ? balances.staked : balances.token;
   const tooMuch = available !== null && wei > available;
   const q = live && wei > 0n && !invalid ? quote(tab, wei, live, termDays * DAY) : null;
@@ -133,8 +133,8 @@ export default function ActionPanel({ basket, onDone, onchain }) {
             <input id="amt" inputMode="decimal" placeholder="0.0" value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^0-9.]/g, ''))} aria-invalid={invalid || tooMuch} />
             {paysAsset ? (
               <select aria-label="Pay with" value={pay} onChange={(e) => setPay(e.target.value)} className="pay">
-                <option>ETH</option>
-                <option>WETH</option>
+                <option>HYPE</option>
+                <option>WHYPE</option>
               </select>
             ) : (
               <span className="unit">{unit}</span>
@@ -163,12 +163,12 @@ export default function ActionPanel({ basket, onDone, onchain }) {
 
         {q && !q.blocked && (
           <dl className="quote">
-            <div><dt>You receive about</dt><dd>{fmt(q.out, 4)} {q.inKind ? 'WETH in value' : tab === 'Exit' ? 'WETH' : tab === 'Stake' && mode === 'Unstake' ? sym : tab === 'Stake' ? `s${sym.slice(1)}` : sym}</dd></div>
+            <div><dt>You receive about</dt><dd>{fmt(q.out, 4)} {q.inKind ? 'WHYPE in value' : tab === 'Exit' ? 'WHYPE' : tab === 'Stake' && mode === 'Unstake' ? sym : tab === 'Stake' ? `s${sym.slice(1)}` : sym}</dd></div>
             {tab !== 'Stake' && <div><dt>Route</dt><dd>{tab === 'Bond' ? `${Number(q.discountBps) / 100}% bond discount` : q.primary ? 'Issued at the gate' : 'Through the pool'}</dd></div>}
             {tab !== 'Stake' && <div><dt>At least</dt><dd>{fmt(q.minOut, 4)}</dd></div>}
           </dl>
         )}
-        {q?.inKind && <p className="note">Paid as a slice of the treasury: WETH plus the stock tokens it holds, in proportion.</p>}
+        {q?.inKind && <p className="note">Paid as a slice of the treasury: WHYPE plus the tokens it holds, in proportion.</p>}
         {q?.blocked && <p className="err">{q.blocked}</p>}
         {!q && <p className="note">{RULES[tab]}</p>}
 

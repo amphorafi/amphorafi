@@ -55,8 +55,8 @@ export const SHAPES = [
 ];
 
 export const POINTS = [
-  { k: '24/7', title: 'Stock tokens never close', text: 'Robinhood Chain trades stock tokens through the night and over the weekend. A basket should keep pace.' },
-  { k: 'Mark', title: 'Honest after hours prices', text: 'When the exchange is shut, a basket shows its estimate and how sure it is. It never pretends the market is open.' },
+  { k: 'Fast', title: 'Built for Elysium speed', text: 'Elysium settles in fast blocks with gas in HYPE. A basket mints, rebalances and exits at the same pace.' },
+  { k: 'Mark', title: 'Prices from real pools', text: 'Every leg is marked from Uniswap v4 pools on Elysium. Each number can be checked onchain.' },
   { k: 'Move', title: 'One token, any app', text: 'A basket is a plain token. Hold it, send it, or use it in other apps on the chain.' },
 ];
 
@@ -65,6 +65,6 @@ export const NOTES = [
   ['Rewards come from new issuance.', 'Staking rewards are newly minted tokens. They dilute holders who do not stake.'],
   ['No promised yield.', 'We will not show an APY we cannot back with the reserve.'],
   ['Reserves hold the basket token too.', 'Part of what backs a basket is its own token sitting in the pool.'],
-  ['Markets close, tokens do not.', 'Underlying stocks keep exchange hours. Prices outside them are estimates.'],
+  ['Pools can move fast.', 'Thin pools can swing a mark. Weights hold, prices do not.'],
   ['Contracts can fail.', 'Smart contracts carry risk, and funds put into them can be lost.'],
 ];

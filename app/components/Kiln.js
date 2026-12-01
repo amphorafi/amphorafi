@@ -2,7 +2,7 @@
 // circle it. Pure SVG and CSS, the 3D orbit sorts itself in front of and
 // behind the pot.
 
-const KIND = { Stock: 'var(--terracotta)', Pool: 'var(--slate)', Vault: 'var(--ochre)', Cash: 'var(--olive)' };
+const KIND = { Token: 'var(--terracotta)', Pool: 'var(--slate)', Vault: 'var(--ochre)', Cash: 'var(--olive)' };
 
 const BODY = 'M118 90C60 100 34 150 40 210C46 280 100 340 128 372H172C200 340 254 280 260 210C266 150 240 100 182 90Z';
 const NECK = 'M112 26H188C184 50 180 70 182 92H118C120 70 116 50 112 26Z';

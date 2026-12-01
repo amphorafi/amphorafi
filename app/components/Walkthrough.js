@@ -7,11 +7,11 @@ const STEPS = [
     key: 'Mint',
     title: 'You pour in one asset',
     text: 'Send a supported asset and get one basket token back. You never open each position yourself.',
-    you: 'Send ETH or a stable, receive one basket token',
+    you: 'Send HYPE or USDC, receive one basket token',
     basket: 'Spreads your deposit across its positions at their set weights',
     rows: [
       ['var(--ink)', 'Your wallet', '1 basket token'],
-      ['var(--terracotta)', 'Stock token position', 'Filled'],
+      ['var(--terracotta)', 'Elysium token position', 'Filled'],
       ['var(--slate)', 'Pool liquidity position', 'Filled'],
       ['var(--ochre)', 'Lending vault position', 'Filled'],
     ],

@@ -36,13 +36,13 @@ const SHAPES = [
 ];
 const MAX_LEGS = { single: 1, weighted: 7, grouped: 2, cash: 4 };
 const START = [
-  { sym: 'NVDA', weight: 30 },
-  { sym: 'AMD', weight: 30 },
+  { sym: 'KNTQ', weight: 30 },
+  { sym: 'MONTRA', weight: 30 },
 ];
 
 function asLeg(l) {
   const a = getAsset(l.sym);
-  return { name: a ? (a.name === a.sym ? a.sym : `${a.sym} · ${a.name}`) : '', kind: a ? a.kind : 'Stock', weight: Number(l.weight) || 0 };
+  return { name: a ? (a.name === a.sym ? a.sym : `${a.sym} · ${a.name}`) : '', kind: a ? a.kind : 'Token', weight: Number(l.weight) || 0 };
 }
 
 /// Leg arguments for the factory. Vaults go in as they are; each stock token takes the price source the
@@ -226,10 +226,10 @@ export default function CreateForm() {
             <h2><span>04</span>Set the starting price</h2>
             <div className="row2">
               <div className="field">
-                <label htmlFor="sprice">ETH per token at the first bond</label>
+                <label htmlFor="sprice">HYPE per token at the first bond</label>
                 <div className="input">
                   <input id="sprice" inputMode="decimal" value={startPrice} onChange={(e) => { setStartPrice(e.target.value.replace(/[^0-9.]/g, '')); setChecked(false); }} />
-                  <span className="unit">ETH</span>
+                  <span className="unit">HYPE</span>
                 </div>
                 {checked && errors.price && <span className="err">{errors.price}</span>}
               </div>
