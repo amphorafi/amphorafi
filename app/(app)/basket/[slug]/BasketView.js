@@ -14,7 +14,7 @@ const pct = (bps) => `${(Number(bps) / 100).toLocaleString('en-US', { maximumFra
 export default function BasketView({ slug }) {
   const { basket: b, loading, error, reload, onchain } = useBasket(slug);
 
-  if (loading) return <p className="note">Reading the basket from Robinhood Chain…</p>;
+  if (loading) return <p className="note">Reading the basket from Elysium…</p>;
   if (error) return <p className="err">{error}</p>;
   if (!b) {
     return (
@@ -49,9 +49,9 @@ export default function BasketView({ slug }) {
               <dl className="facts" style={{ marginBottom: 32 }}>
                 <div><dt>Status</dt><dd>{live.active ? 'Open' : 'Awaiting first bond'}</dd></div>
                 {live.hasStocks && <div><dt>Stock prices</dt><dd>{live.pricesLive ? 'Open' : 'Closed, orders use the pool'}</dd></div>}
-                <div><dt>Price, 30 min average</dt><dd>{live.active ? `${fmt(live.price, 6)} ETH` : `${fmt(live.config.initialPrice, 6)} ETH`}</dd></div>
-                <div><dt>Backing per token</dt><dd>{fmt(live.backing, 6)} ETH</dd></div>
-                <div><dt>Treasury</dt><dd>{fmt(live.treasury, 4)} ETH</dd></div>
+                <div><dt>Price, 30 min average</dt><dd>{live.active ? `${fmt(live.price, 6)} HYPE` : `${fmt(live.config.initialPrice, 6)} HYPE`}</dd></div>
+                <div><dt>Backing per token</dt><dd>{fmt(live.backing, 6)} HYPE</dd></div>
+                <div><dt>Treasury</dt><dd>{fmt(live.treasury, 4)} HYPE</dd></div>
                 <div><dt>Circulating</dt><dd>{fmt(live.circulating, 2)}</dd></div>
                 <div><dt>Total supply</dt><dd>{fmt(live.supply, 2)}</dd></div>
               </dl>

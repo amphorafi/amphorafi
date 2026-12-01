@@ -7,7 +7,7 @@ import { Motion } from '../components/Motion';
 import { WalletProvider, WalletButton } from '../components/Wallet';
 
 export const metadata = {
-  title: 'Amphora App | Baskets on Robinhood Chain',
+  title: 'Amphora App | Baskets on Elysium',
 };
 
 export default function AppLayout({ children }) {
@@ -39,8 +39,8 @@ export default function AppLayout({ children }) {
               <span className="brand-word">Amphora</span>
             </Link>
             <span className="chain mono">
-              <img src="/robinhood-mark.png" alt="" width="22" height="22" />
-              Robinhood Chain
+              <img src="/hype.svg" alt="" width="22" height="22" />
+              Elysium
               <i className="live-dot" />
             </span>
             <span className="socials"><XButton /><GitHubButton /></span>

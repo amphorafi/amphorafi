@@ -49,11 +49,11 @@ export default function BasketList() {
               <dl className="bcell-stats">
                 <div>
                   <dt className="mono">{onchain ? 'Price' : 'Shape'}</dt>
-                  <dd>{onchain ? (b.live.active ? `${fmt(b.live.price, 6)} ETH` : 'Awaiting first bond') : SHAPE_NAMES[b.shape]}</dd>
+                  <dd>{onchain ? (b.live.active ? `${fmt(b.live.price, 6)} HYPE` : 'Awaiting first bond') : SHAPE_NAMES[b.shape]}</dd>
                 </div>
                 <div>
                   <dt className="mono">{onchain ? 'Backing' : 'Own token'}</dt>
-                  <dd>{onchain ? `${fmt(b.live.backing, 6)} ETH` : `${reserve}% of reserve`}</dd>
+                  <dd>{onchain ? `${fmt(b.live.backing, 6)} HYPE` : `${reserve}% of reserve`}</dd>
                 </div>
               </dl>
               <span className="bcell-go">Open basket <span className="arr">→</span></span>

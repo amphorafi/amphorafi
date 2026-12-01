@@ -3,11 +3,11 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { PrivyProvider, usePrivy, useWallets } from '@privy-io/react-auth';
 import { createWalletClient, custom, numberToHex } from 'viem';
-import { robinhood, EXPLORER } from '../../lib/chain';
+import { elysium, EXPLORER } from '../../lib/chain';
 
-// Put an EIP-1193 provider on Robinhood Chain, adding the chain first if the wallet does not know it.
+// Put an EIP-1193 provider on Elysium, adding the chain first if the wallet does not know it.
 async function ensureChain(provider) {
-  const want = numberToHex(robinhood.id);
+  const want = numberToHex(elysium.id);
   const have = await provider.request({ method: 'eth_chainId' });
   if (have?.toLowerCase() === want) return;
   try {
@@ -18,9 +18,9 @@ async function ensureChain(provider) {
       method: 'wallet_addEthereumChain',
       params: [{
         chainId: want,
-        chainName: robinhood.name,
-        nativeCurrency: robinhood.nativeCurrency,
-        rpcUrls: robinhood.rpcUrls.default.http,
+        chainName: elysium.name,
+        nativeCurrency: elysium.nativeCurrency,
+        rpcUrls: elysium.rpcUrls.default.http,
         blockExplorerUrls: [EXPLORER],
       }],
     });
@@ -28,7 +28,7 @@ async function ensureChain(provider) {
 }
 
 function walletClientFor(provider, address) {
-  return createWalletClient({ account: address, chain: robinhood, transport: custom(provider) });
+  return createWalletClient({ account: address, chain: elysium, transport: custom(provider) });
 }
 
 // One wallet API for the whole app: { address, connect, disconnect, error, ready }.
@@ -52,7 +52,7 @@ function PrivyBridge({ children }) {
   const getWalletClient = useCallback(async () => {
     const w = wallets.find((x) => x.address?.toLowerCase() === address?.toLowerCase()) || wallets[0];
     if (!w) throw new Error('Connect a wallet first.');
-    await w.switchChain(robinhood.id);
+    await w.switchChain(elysium.id);
     const provider = await w.getEthereumProvider();
     return walletClientFor(provider, w.address);
   }, [wallets, address]);
@@ -113,8 +113,8 @@ export function WalletProvider({ children }) {
       config={{
         appearance: { theme: 'dark', accentColor: '#FF6A2B', logo: '/amphora-mark.svg', landingHeader: 'Sign in to Amphora' },
         loginMethods: ['wallet', 'email', 'google', 'twitter'],
-        defaultChain: robinhood,
-        supportedChains: [robinhood],
+        defaultChain: elysium,
+        supportedChains: [elysium],
         embeddedWallets: { ethereum: { createOnLogin: 'users-without-wallets' } },
       }}
     >

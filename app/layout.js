@@ -7,7 +7,7 @@ const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 
 
 export const metadata = {
   title: 'Amphora | One token for a whole basket',
-  description: 'Amphora carries a basket of stock tokens, pool liquidity and vaults as one token on Robinhood Chain. Anyone can create one. Token: $AMP.',
+  description: 'Amphora carries a basket of Elysium tokens, pool liquidity and vaults as one token. Anyone can create one. Token: $AMP.',
 };
 
 export const viewport = { themeColor: '#0d0a08' };

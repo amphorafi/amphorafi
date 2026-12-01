@@ -40,7 +40,7 @@ export default function SiteFooter() {
         <p className="foot-word" aria-hidden="true">Amphora</p>
         <div className="foot-base">
           <span>© 2026 Amphora.</span>
-          <span>Built on Robinhood Chain</span>
+          <span>Built on Elysium</span>
         </div>
       </div>
     </footer>

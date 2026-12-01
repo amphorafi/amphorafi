@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { AMP_CA, X_URL, X_HANDLE } from './Social';
 
-const EXPLORER = (process.env.NEXT_PUBLIC_ROBINHOOD_EXPLORER_URL || 'https://robin.etherscan.io').replace(/\/$/, '');
+const EXPLORER = (process.env.NEXT_PUBLIC_ELYSIUM_EXPLORER_URL || 'https://elysium.kinetiq.xyz/explorer').replace(/\/$/, '');
 
 function CopyIcon() {
   return (

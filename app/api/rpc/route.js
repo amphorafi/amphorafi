@@ -1,6 +1,6 @@
 // Read only JSON-RPC proxy for the app. Keeps the provider key on the server and works on networks that
-// block the public Robinhood Chain endpoint. Writes never pass through here: wallets send them directly.
-const UPSTREAM = process.env.ROBINHOOD_RPC_URL || 'https://rpc.mainnet.chain.robinhood.com';
+// block the public Elysium endpoint. Writes never pass through here: wallets send them directly.
+const UPSTREAM = process.env.ELYSIUM_RPC_URL || 'https://rpc.elysium.kinetiq.xyz';
 
 const ALLOWED = new Set([
   'eth_chainId',

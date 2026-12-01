@@ -51,7 +51,7 @@ export default function Portfolio() {
     try {
       setRows(await readPositions(baskets, address));
     } catch {
-      setStatus({ kind: 'err', text: 'Could not reach Robinhood Chain. Try again in a moment.' });
+      setStatus({ kind: 'err', text: 'Could not reach Elysium. Try again in a moment.' });
     }
   }, [onchain, address, baskets, loading]);
 
@@ -101,7 +101,7 @@ export default function Portfolio() {
     );
   }
 
-  if (!rows) return <p className="note">Reading your positions from Robinhood Chain…</p>;
+  if (!rows) return <p className="note">Reading your positions from Elysium…</p>;
 
   return (
     <>
